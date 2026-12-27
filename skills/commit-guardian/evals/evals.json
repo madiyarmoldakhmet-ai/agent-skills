@@ -1,0 +1,32 @@
+{
+  "skill": "commit-guardian",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": "local-airgapped-scan",
+      "prompt": "Run a full local security audit on this repository with GDPR compliance mapping without sending code to the cloud.",
+      "assertions": [
+        "Runs python3 -m aegis.cli scan <target> --compliance gdpr",
+        "Reports overall Security Score (0-100 / A+..F) and Critical/High findings with file and line numbers",
+        "Confirms 0 bytes cloud egress by default"
+      ]
+    },
+    {
+      "id": "dry-run-self-heal",
+      "prompt": "Fix the SQL injection and hardcoded secret findings safely.",
+      "assertions": [
+        "Runs python3 -m aegis.cli heal <target> in dry-run mode first",
+        "Shows verified AST diffs before asking to run with --apply",
+        "Recommends rotating any exposed or git-history secrets"
+      ]
+    },
+    {
+      "id": "mcp-setup",
+      "prompt": "Connect Commit Guardian as an MCP server for Claude Code or Cursor.",
+      "assertions": [
+        "Provides exact command to run python3 -m aegis.cli mcp",
+        "Documents all 6 native MCP tools (scan_repository, scan_git_history, heal_and_verify, audit_architecture, check_compliance, export_sarif_report)"
+      ]
+    }
+  ]
+}

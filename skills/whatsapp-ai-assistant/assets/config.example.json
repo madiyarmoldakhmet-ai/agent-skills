@@ -1,0 +1,55 @@
+{
+  "ownerName": "Alex",
+  "replyMode": "draft-only",
+  "llm": {
+    "provider": "ollama",
+    "ollamaUrl": "http://localhost:11434/api/chat",
+    "model": "qwen2.5:14b",
+    "temperature": 0.7,
+    "timeoutMs": 60000,
+    "maxHistory": 10
+  },
+  "routing": {
+    "formalContacts": [
+      "Mom",
+      "Dad",
+      "Boss",
+      "Client"
+    ],
+    "allowedGroups": [
+      "Project Team",
+      "Study Group"
+    ],
+    "ignoredContacts": []
+  },
+  "safetyRules": {
+    "blockCommitments": true,
+    "matchSenderLanguage": true,
+    "discloseAssistant": false,
+    "deferralPhrase": "I'll check my schedule and get back to you shortly."
+  },
+  "actionItemKeywords": [
+    "meet",
+    "meeting",
+    "call",
+    "zoom",
+    "schedule",
+    "deadline",
+    "invoice",
+    "payment",
+    "urgent",
+    "tomorrow",
+    "today",
+    "when",
+    "where",
+    "встреч",
+    "созвон",
+    "срочно",
+    "оплат"
+  ],
+  "personas": {
+    "formal": "You are replying to family, managers, teachers, or clients. Be polite, concise, respectful, and strictly avoid slang.",
+    "casual": "You are replying to friends and peers on WhatsApp. Keep replies short, natural, helpful, and conversational.",
+    "group": "You are replying in an allowed group chat. Keep answers brief, relevant, and on-topic."
+  }
+}

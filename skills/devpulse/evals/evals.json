@@ -1,0 +1,23 @@
+{
+  "skill": "devpulse",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": "attribution-audit",
+      "prompt": "Why are my commits not showing up on my GitHub contribution graph? Scan my workspace.",
+      "assertions": [
+        "Runs python3 -m devpulse.cli scan <dir> --expected-email <email>",
+        "Identifies mismatched user.email, non-default branches, and unpushed commits",
+        "Provides exact git config user.email fix commands without rewriting git history automatically"
+      ]
+    },
+    {
+      "id": "heatmap-report",
+      "prompt": "Show my 14-day Git activity heatmap and export a Markdown report.",
+      "assertions": [
+        "Runs python3 -m devpulse.cli heatmap <dir> --days 14",
+        "Runs python3 -m devpulse.cli export <dir> --format md"
+      ]
+    }
+  ]
+}

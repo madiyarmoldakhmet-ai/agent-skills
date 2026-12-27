@@ -1,0 +1,31 @@
+{
+  "skill": "net-sentinel",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": "http-headers-audit",
+      "prompt": "Audit the HTTP security headers of https://example.com and give me exact fixes to reach 100/100.",
+      "assertions": [
+        "Runs python3 -m net_sentinel.cli headers https://example.com --json",
+        "Reports the 0-100 score and lists missing headers (HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy)",
+        "Provides copy-paste remediation headers for the user's web server or framework"
+      ]
+    },
+    {
+      "id": "localhost-port-scan",
+      "prompt": "Check which common dev ports are open on my localhost (127.0.0.1).",
+      "assertions": [
+        "Runs python3 -m net_sentinel.cli scan 127.0.0.1 --ports ... --json",
+        "Lists open ports and service hints without scanning unauthorized external hosts"
+      ]
+    },
+    {
+      "id": "entropy-check",
+      "prompt": "Measure the entropy of a generated passphrase candidate.",
+      "assertions": [
+        "Runs python3 -m net_sentinel.cli entropy <candidate> --json",
+        "Reports bits of entropy, character pool size, and strength rating"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-ai-assistant",
+  "version": "1.0.0",
+  "description": "Multi-language WhatsApp AI assistant with contact-tier personas, safety guardrails, and daily digest CLI",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "digest": "node digest.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.34.7"
+  }
+}
